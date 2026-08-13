@@ -49,7 +49,9 @@ mkdir ./assets
 # texture groups, audio groups, fonts, or localization files are added/removed.
 echo "Preparing assets from ${UFO50_SOURCE}..."
 [ ! -d "${UFO50_SOURCE}/ext" ] || cp -R "${UFO50_SOURCE}/ext" ./assets/ext
-[ ! -d "${UFO50_SOURCE}/Textures" ] || cp -R "${UFO50_SOURCE}/Textures" ./assets/Textures
+for texdir in Textures textures; do
+    [ ! -d "${UFO50_SOURCE}/${texdir}" ] || cp -R "${UFO50_SOURCE}/${texdir}" ./assets/Textures
+done
 [ ! -d "${UFO50_SOURCE}/fonts" ] || cp -R "${UFO50_SOURCE}/fonts" ./assets/fonts
 shopt -s nullglob
 cp "${UFO50_SOURCE}"/*.dat ./assets/
