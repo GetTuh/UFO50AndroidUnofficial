@@ -1,4 +1,7 @@
-# UFO50AndroidUnofficial
+# UFO50AndroidUnofficial - fork
+
+A fork of the ufo50 android tool, updated to work on newest version 1.9.5. 
+
 A tool to build your own Android version of UFO 50
 
 Love UFO 50? Own an Android device and a controller? Then you can enjoy UFO 50 on the go!
@@ -56,6 +59,7 @@ If you copy files manually, merge/replace the whole UFO 50 install into `ufo50/`
 - **Crash immediately after the cover art/splash screen:** rebuild from a fresh checkout or pull the latest version of this repo. The current wrapper is built for Android 5.0+ compatibility, including handhelds such as MagicX Mini Zero 28/Android 10 and MagicX One35/Android 12.
 - **"Error parsing the package":** delete the old APK from the device, rebuild, copy the new `com.unofficial.ufo50.apk`, and install that file again. If Android still rejects it, confirm the downloaded/copied APK size matches the one on your computer and that the device is running Android 5.0 or newer.
 - **Missing text/audio/textures or startup crashes after replacing files:** make sure you did not skip duplicate files when copying the game directory. Re-copy the game files and choose replace/merge, or pass the game install path directly to the build script.
+- **GameMaker splash shows, then a black screen:** on Linux, this usually means the built APK is missing `assets/textures/`. Native Linux Steam builds of UFO 50 ship the folder as lowercase `textures/`; older versions of `build_linux` only looked for a capitalized `Textures/` and silently skipped copying it. Pull the latest `build_linux` and rebuild.
 
 ## Save Management
 Before you can manage save files, make sure you have enabled Developer Options on your device and allowed USB or Wi-Fi debugging. Make sure you have run UFO 50 at least once before you attempt to upload your saves.
